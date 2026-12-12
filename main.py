@@ -34,10 +34,16 @@ def main():
 
     nums = list(map(int, data))
     n = nums[0]
+    m = nums[1] if len(nums) > 1 else 0
 
     if n == 1:
         total = 0
         connected = True
+    elif m < n - 1:
+        # Fewer edges than a spanning tree needs: disconnected for sure,
+        # so skip building and sorting the edge list entirely.
+        total = 0
+        connected = False
     else:
         # nums layout: [n, m, u0, v0, w0, u1, v1, w1, ...]
         edges = list(zip(nums[4::3], nums[2::3], nums[3::3]))
